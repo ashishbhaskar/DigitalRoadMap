@@ -1,0 +1,2 @@
+dataset,method,tol_min,tol_max,n_points,auc_f1,auc_f1_norm
+merge,DeepMG,5.0,20.0,6,8.302375,0.553492

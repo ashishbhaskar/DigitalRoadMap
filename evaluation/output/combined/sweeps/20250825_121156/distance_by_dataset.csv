@@ -1,0 +1,2 @@
+dataset,method,tol_ref_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m
+curved,DeepMG,10.0,1.684,2.509,1.639,3.22

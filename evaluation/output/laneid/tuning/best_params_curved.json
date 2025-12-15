@@ -1,0 +1,14 @@
+{
+  "dataset": "curved",
+  "min_samples": 7,
+  "max_level": 3,
+  "min_distance": 0.05,
+  "tolerance_m": 10.0,
+  "correctness": 0.9999,
+  "coverage": 0.9302,
+  "f1": 0.9638,
+  "pred_len_m": 265.5,
+  "gt_len_m": 586.74,
+  "runtime_sec": 162.756,
+  "run_dir": "/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/laneid/tuning/curved/run_ms7_ml3_md0.05"
+}

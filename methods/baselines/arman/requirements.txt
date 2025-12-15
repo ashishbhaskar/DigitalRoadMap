@@ -1,0 +1,10 @@
+pandas
+geopandas
+scikit-learn
+numpy
+matplotlib
+shapely
+frechetdist
+pyproj
+dipy
+scipy

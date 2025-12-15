@@ -1,0 +1,13 @@
+dataset,method,f1,f1_ci95_low,f1_ci95_high
+intersection,LaneID,0.9483,0.9156,0.981
+intersection,Ahmed2012,0.3933,0.2141,0.5428
+intersection,DeepMG,0.8256,0.931,0.9782
+intersection,Arman,0.2014,0.1096,0.3453
+curved,LaneID,0.9541,0.4016,0.9903
+curved,Ahmed2012,0.9984,0.6777,1.0
+curved,DeepMG,0.4873,0.4849,0.5852
+curved,Arman,0.0913,0.0,0.1453
+merge,LaneID,0.9857,0.7042,0.9981
+merge,Ahmed2012,0.8372,0.5596,0.9999
+merge,DeepMG,0.5327,0.234,0.6551
+merge,Arman,0.4486,0.0,0.6226

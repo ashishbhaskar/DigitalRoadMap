@@ -1,0 +1,13 @@
+dataset,method,apls_lite_mean,apls_lite_min,apls_lite_max,n_points
+intersection,LaneID,0.5675,0.5675,0.5675,6
+intersection,Ahmed2012,0.2111,0.2111,0.2111,6
+intersection,DeepMG,0.0,0.0,0.0,6
+intersection,Arman,0.1167,0.1167,0.1167,6
+curved,LaneID,0.9147,0.9147,0.9147,6
+curved,Ahmed2012,0.9712,0.9712,0.9712,6
+curved,DeepMG,0.0,0.0,0.0,6
+curved,Arman,0.5072,0.5072,0.5072,6
+merge,LaneID,0.5413,0.5413,0.5413,6
+merge,Ahmed2012,0.6566,0.6566,0.6566,6
+merge,DeepMG,0.0,0.0,0.0,6
+merge,Arman,0.6418,0.6418,0.6418,6

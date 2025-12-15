@@ -1,0 +1,5 @@
+dataset,method,apls_lite_mean,apls_lite_min,apls_lite_max,n_points
+merge,LaneID,0.5413,0.5413,0.5413,6
+merge,Ahmed2012,0.6566,0.6566,0.6566,6
+merge,DeepMG,0.0,0.0,0.0,6
+merge,Arman,0.2426,0.2426,0.2426,6

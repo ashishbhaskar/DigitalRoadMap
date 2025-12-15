@@ -1,0 +1,3 @@
+dataset,method,tolerance_m,correctness,coverage,f1,pred_len_m,gt_len_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m,apls_lite,correctness_ci95_low,correctness_ci95_high,coverage_ci95_low,coverage_ci95_high,f1_ci95_low,f1_ci95_high
+intersection,LaneID,10.0,0.998,0.9033,0.9483,718.49,1178.76,,,,,,,,,,,
+intersection,DeepMG,10.0,0.7754,0.4912,0.6014,571.3,1178.76,,,,,,,,,,,

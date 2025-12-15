@@ -1,0 +1,2 @@
+dataset,method,tol_ref_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m
+merge,DeepMG,10.0,1.793,3.454,1.939,3.335

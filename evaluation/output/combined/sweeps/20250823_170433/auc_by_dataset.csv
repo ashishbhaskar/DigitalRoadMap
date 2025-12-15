@@ -1,0 +1,5 @@
+dataset,method,tol_min,tol_max,n_points,auc_f1,auc_f1_norm
+intersection,LaneID,10.0,10.0,1,0.0,0.0
+intersection,Ahmed2012,10.0,10.0,1,0.0,0.0
+intersection,DeepMG,10.0,10.0,1,0.0,0.0
+intersection,Arman,10.0,10.0,1,0.0,0.0

@@ -1,0 +1,5 @@
+dataset,method,tolerance_m,correctness,coverage,f1,pred_len_m,gt_len_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m,apls_lite,correctness_ci95_low,correctness_ci95_high,coverage_ci95_low,coverage_ci95_high,f1_ci95_low,f1_ci95_high
+intersection,LaneID,10.0,0.998,0.9033,0.9483,718.49,1178.76,2.063,9.121,1.151,5.827,0.5675,1.0,1.0,0.8443,0.9627,0.9156,0.981
+intersection,Ahmed2012,10.0,0.9958,0.245,0.3933,135.74,1178.76,26.001,97.325,0.885,2.409,0.2111,1.0,1.0,0.1199,0.3725,0.2141,0.5428
+intersection,DeepMG,10.0,0.7543,0.9118,0.8256,2324.85,1178.76,0.81,2.46,2.573,8.383,0.0,1.0,1.0,0.8709,0.9573,0.931,0.9782
+intersection,Arman,10.0,0.9628,0.4478,0.6113,322.61,1178.76,11.768,58.151,1.131,5.154,0.3396,1.0,1.0,0.3094,0.5733,0.4726,0.7288

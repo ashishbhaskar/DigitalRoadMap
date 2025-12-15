@@ -1,0 +1,4 @@
+dataset,laneid_num_clusters,laneid_cluster_sizes,laneid_total_centerline_length,ahmed_eps_m,ahmed_vertices,ahmed_edges,ahmed_runtime_sec
+curved,1,[1571],0.002436,150.0,44,86,
+intersection,3,"[854, 1153, 640]",0.00531,150.0,12,22,
+merge,3,"[1624, 96, 512]",0.00561,150.0,29,56,

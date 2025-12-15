@@ -1,0 +1,4 @@
+dataset,pre_correctness,pre_coverage,pre_f1,post_correctness,post_coverage,post_f1,delta_correctness,delta_coverage,delta_f1
+curved,0.9991,0.8977,0.9457,0.9989,0.8844,0.9382,-0.0002,-0.0133,-0.0075
+intersection,0.7155,0.5908,0.6472,0.7489,0.697,0.722,0.0334,0.1062,0.0748
+merge,0.9986,0.9349,0.9657,0.9983,0.9221,0.9587,-0.0003,-0.0128,-0.007

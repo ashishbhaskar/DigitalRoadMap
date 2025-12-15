@@ -1,0 +1,2 @@
+dataset,method,tol_min,tol_max,n_points,auc_f1,auc_f1_norm
+curved,DeepMG,5.0,20.0,6,7.382125,0.492142

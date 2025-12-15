@@ -1,0 +1,2 @@
+method,tol_min,tol_max,n_points,auc_f1,auc_f1_norm
+DeepMG,5.0,20.0,6,7.092125,0.472808

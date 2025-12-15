@@ -1,0 +1,15 @@
+{
+  "dataset": "curved",
+  "f_q_diverge": 0.025,
+  "f_q_merge": 0.027,
+  "s_star_threshold": 0.6,
+  "clustering_threshold": 30.0,
+  "tolerance_m": 10.0,
+  "correctness": 0.9976,
+  "coverage": 0.6339,
+  "f1": 0.7752,
+  "pred_len_m": 179.97,
+  "gt_len_m": 568.0,
+  "runtime_sec": 13.45,
+  "run_dir": "/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/arman/tuning/curved/run_fqd0.025_fqm0.027_sst0.6_ct30"
+}

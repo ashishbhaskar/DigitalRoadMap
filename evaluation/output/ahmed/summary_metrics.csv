@@ -1,0 +1,4 @@
+dataset,eps_m,vertices,edges,runtime_sec,trips_dir,out_dir
+intersection,150.0,12,22,,,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/ahmed/intersection
+curved,150.0,44,86,,,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/ahmed/curved
+merge,150.0,29,56,,,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/ahmed/merge

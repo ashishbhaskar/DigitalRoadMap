@@ -1,0 +1,2 @@
+dataset,f_q_diverge,f_q_merge,s_star_threshold,clustering_threshold,tolerance_m,correctness,coverage,f1,pred_len_m,gt_len_m,runtime_sec,run_dir
+curved,0.025,0.027,0.6,30.0,10.0,0.9976,0.6339,0.7752,179.97,568.0,13.45,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/arman/tuning/curved/run_fqd0.025_fqm0.027_sst0.6_ct30

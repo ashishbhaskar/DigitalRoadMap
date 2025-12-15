@@ -1,0 +1,39 @@
+name: laneID
+channels:
+  - conda-forge
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.11
+  - contextily
+  - dipy
+  - dominate
+  - dtaidistance
+  - folium
+  - geopandas
+  - h5py
+  - imageio
+  - matplotlib
+  - networkx
+  - numpy
+  - gdal
+  - opencv
+  - pandarallel
+  - pandas
+  - pillow
+  - pyproj
+  - rtree
+  - scikit-learn
+  - scipy
+  - shapely
+  - scikit-image
+  - pytorch
+  - torchvision
+  - torchaudio
+  - tqdm
+  - visdom
+  - pip
+  - pip:
+      - attention
+      - frechetdist
+      - similaritymeasures

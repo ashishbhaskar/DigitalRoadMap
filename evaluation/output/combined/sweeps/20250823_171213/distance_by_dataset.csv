@@ -1,0 +1,5 @@
+dataset,method,tol_ref_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m
+intersection,LaneID,10.0,2.063,9.121,1.151,5.827
+intersection,Ahmed2012,10.0,26.001,97.325,0.885,2.409
+intersection,DeepMG,10.0,0.81,2.46,2.573,8.383
+intersection,Arman,10.0,23.163,67.853,3.494,13.754

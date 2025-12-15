@@ -1,0 +1,5 @@
+dataset,method,tol_min,tol_max,n_points,auc_f1,auc_f1_norm
+curved,LaneID,5.0,20.0,6,14.263,0.950867
+curved,Ahmed2012,5.0,20.0,6,14.976,0.9984
+curved,DeepMG,5.0,20.0,6,7.382125,0.492142
+curved,Arman,5.0,20.0,6,8.021125,0.534742

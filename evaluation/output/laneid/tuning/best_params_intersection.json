@@ -1,0 +1,14 @@
+{
+  "dataset": "intersection",
+  "min_samples": 3,
+  "max_level": 4,
+  "min_distance": 0.05,
+  "tolerance_m": 10.0,
+  "correctness": 0.7267,
+  "coverage": 0.8739,
+  "f1": 0.7936,
+  "pred_len_m": 1135.61,
+  "gt_len_m": 622.46,
+  "runtime_sec": 143.926,
+  "run_dir": "/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/laneid/tuning/intersection/run_ms3_ml4_md0.05"
+}

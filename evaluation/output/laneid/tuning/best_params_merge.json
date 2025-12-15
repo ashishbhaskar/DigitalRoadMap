@@ -1,0 +1,14 @@
+{
+  "dataset": "merge",
+  "min_samples": 5,
+  "max_level": 4,
+  "min_distance": 0.1,
+  "tolerance_m": 10.0,
+  "correctness": 0.9982,
+  "coverage": 0.9546,
+  "f1": 0.9759,
+  "pred_len_m": 588.94,
+  "gt_len_m": 1058.6,
+  "runtime_sec": 198.057,
+  "run_dir": "/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/laneid/tuning/merge/run_ms5_ml4_md0.1"
+}

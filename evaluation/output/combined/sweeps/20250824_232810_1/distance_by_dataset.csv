@@ -1,0 +1,5 @@
+dataset,method,tol_ref_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m
+merge,LaneID,10.0,1.313,5.182,0.807,5.422
+merge,Ahmed2012,10.0,2.513,76.129,1.087,1.683
+merge,DeepMG,10.0,1.793,3.454,1.939,3.335
+merge,Arman,10.0,3.363,53.202,0.688,10.184

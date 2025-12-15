@@ -1,0 +1,4 @@
+dataset,num_clusters,cluster_sizes,total_centerline_length,output_dir
+intersection,3,"[854, 1153, 640]",0.00531,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/laneid/intersection
+curved,1,[1571],0.002436,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/laneid/curved
+merge,3,"[1624, 96, 512]",0.00561,/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/EvalBaseline/output/laneid/merge

@@ -1,0 +1,2 @@
+dataset,method,tolerance_m,correctness,coverage,f1,pred_len_m,gt_len_m,gt2pred_p50_m,gt2pred_p95_m,pred2gt_p50_m,pred2gt_p95_m,apls_lite,correctness_ci95_low,correctness_ci95_high,coverage_ci95_low,coverage_ci95_high,f1_ci95_low,f1_ci95_high
+intersection,DeepMG,10.0,0.4019,0.4087,0.4053,1213.98,1178.76,12.668,24.009,14.431,2177.926,0.3373,0.2846,1.0,0.2634,0.516,0.2898,0.6405
