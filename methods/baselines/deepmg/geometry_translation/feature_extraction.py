@@ -19,12 +19,6 @@ import json
 import shutil
 import h5py
 import random
-from tptk.common.trajectory import Trajectory, STPoint
-from datetime import datetime, timedelta
-from tptk.common.mbr import MBR
-from tptk.common.grid import Grid
-from tptk.common.mbr import MBR
-from tptk.common.grid import Grid
 
 # Assuming this loader is in the same directory or accessible in the path
 # You will need to create this file: geometry_translation/pickle_data_loader.py
@@ -239,7 +233,7 @@ def generate_road_region_label(centerline_path, radius, label_path):
 def generate_labels(rn_path, grid_idx, label_path):
     os.makedirs(label_path, exist_ok=True)
     generate_road_centerline_label(rn_path, grid_idx, label_path)
-    generate_road_region_label(os.path.join(label_path, 'centerline.png'), 2, label_path)
+    generate_road_region_label(label_path + 'centerline.png', 2, label_path)
 
 
 def generate_samples(feature_path, label_path, grid_idx, tile_pixel_size, dataset_path):
@@ -304,138 +298,6 @@ def split_train_val_test(dataset_path, test_row_min, test_row_max, test_col_min,
         shutil.move(os.path.join(dataset_path, test_tile + '_transition.npy'), test_path)
 
 # --- New Feature Extraction for Pickle Dataset ---
-# --- New Feature Extraction for Pickle Dataset (Proper Implementation) ---
-
-def generate_point_image_from_trajs(trajs, grid_idx, feature_path):
-    pt_cnt = np.zeros((grid_idx.row_num, grid_idx.col_num))
-    print(f"Grid MBR: lat({grid_idx.mbr.min_lat} to {grid_idx.mbr.max_lat}), lon({grid_idx.mbr.min_lng} to {grid_idx.mbr.max_lng})")
-    debug_printed = False
-    for traj in tqdm(trajs, desc="Generating Point Image"):
-        for cur_pt in traj.pt_list:
-            if not debug_printed:
-                print(f"Sample Traj Point: lat={cur_pt.lat}, lon={cur_pt.lng}")
-                debug_printed = True
-            try:
-                row_idx, col_idx = grid_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng)
-                pt_cnt[row_idx, col_idx] += 1
-            except IndexError:
-                continue
-    pt_cnt = pt_cnt / 2 * 255
-    pt_cnt[pt_cnt > 255] = 255
-    cv2.imwrite(os.path.join(feature_path, 'point.png'), pt_cnt)
-
-
-def generate_line_image_from_trajs(trajs, grid_idx, feature_path):
-    from tptk.common.spatial_func import distance
-    MIN_DISTANCE_IN_METER = 5
-    MAX_DISTANCE_IN_METER = 300
-    traj_line_img = np.zeros((grid_idx.row_num, grid_idx.col_num), dtype=np.uint8)
-    for traj in tqdm(trajs, desc="Generating Line Image"):
-        one_traj_line_img = np.zeros((grid_idx.row_num, grid_idx.col_num), dtype=np.uint8)
-        for j in range(len(traj.pt_list) - 1):
-            cur_pt, next_pt = traj.pt_list[j], traj.pt_list[j + 1]
-            if MIN_DISTANCE_IN_METER < distance(cur_pt, next_pt) < MAX_DISTANCE_IN_METER:
-                try:
-                    y1, x1 = grid_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng)
-                    y2, x2 = grid_idx.get_matrix_idx(next_pt.lat, next_pt.lng)
-                    cv2.line(one_traj_line_img, (x1, y1), (x2, y2), 16, 1, lineType=cv2.LINE_AA)
-                except IndexError:
-                    continue
-        traj_line_img = cv2.add(traj_line_img, one_traj_line_img)
-    cv2.imwrite(os.path.join(feature_path, 'line.png'), traj_line_img)
-
-
-def generate_speed_data_from_trajs(trajs, grid_idx, feature_path):
-    from tptk.common.spatial_func import distance
-    MIN_DISTANCE_IN_METER = 5
-    MAX_DISTANCE_IN_METER = 300
-    speed_data = np.zeros((grid_idx.row_num, grid_idx.col_num, 1), dtype=float)
-    cnt_data = np.zeros((grid_idx.row_num, grid_idx.col_num, 1), dtype=float)
-    for traj in tqdm(trajs, desc="Generating Speed Data"):
-        for i in range(len(traj.pt_list) - 1):
-            cur_pt, next_pt = traj.pt_list[i], traj.pt_list[i + 1]
-            delta_time = (next_pt.time - cur_pt.time).total_seconds()
-            if delta_time == 0: delta_time = 1.0 
-            if MIN_DISTANCE_IN_METER < distance(cur_pt, next_pt) < MAX_DISTANCE_IN_METER:
-                try:
-                    row_idx, col_idx = grid_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng)
-                    speed = distance(next_pt, cur_pt) / delta_time
-                    if speed > 34: continue
-                    speed_data[row_idx, col_idx, 0] += speed
-                    cnt_data[row_idx, col_idx, 0] += 1
-                except IndexError:
-                    continue
-    speed_data = np.divide(speed_data, cnt_data, out=np.zeros_like(speed_data), where=cnt_data != 0)
-    np.save(os.path.join(feature_path, 'speed.npy'), speed_data)
-
-
-def generate_dir_dist_data_from_trajs(trajs, grid_idx, feature_path):
-    from tptk.common.spatial_func import bearing, distance
-    MIN_DISTANCE_IN_METER = 5
-    MAX_DISTANCE_IN_METER = 300
-    dir_data = np.zeros((grid_idx.row_num, grid_idx.col_num, 8), dtype=np.float32)
-    for traj in tqdm(trajs, desc="Generating Direction Data"):
-        for i in range(len(traj.pt_list) - 1):
-            cur_pt, next_pt = traj.pt_list[i], traj.pt_list[i+1]
-            if MIN_DISTANCE_IN_METER < distance(cur_pt, next_pt) < MAX_DISTANCE_IN_METER:
-                try:
-                    row_idx, col_idx = grid_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng)
-                    direction = int(((bearing(cur_pt, next_pt) + 22.5) % 360) // 45)
-                    dir_data[row_idx, col_idx, direction] += 1
-                except IndexError:
-                    continue
-    np.save(os.path.join(feature_path, 'direction.npy'), dir_data)
-
-
-def generate_transition_view_from_trajs(trajs, grid_idx, nbhd_size, nbhd_dist, feature_path):
-    from tptk.common.spatial_func import distance, LAT_PER_METER
-    MIN_DISTANCE_IN_METER = 5
-    MAX_DISTANCE_IN_METER = 300
-    meters_per_grid = grid_idx.lat_interval / LAT_PER_METER
-    radius = int(nbhd_dist / meters_per_grid)
-    transit_data = np.zeros((grid_idx.row_num, grid_idx.col_num, nbhd_size, nbhd_size, 2), dtype=np.uint8)
-    for traj in tqdm(trajs, desc="Generating Transition View"):
-        for idx in range(len(traj.pt_list) - 1):
-            cur_pt = traj.pt_list[idx]
-            next_pt = traj.pt_list[idx + 1]
-            if MIN_DISTANCE_IN_METER < distance(cur_pt, next_pt) < MAX_DISTANCE_IN_METER:
-                try:
-                    global_cur_i, global_cur_j = grid_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng)
-                    # DEBUG
-                    # if idx == 0 and grid_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng) == (0,0):  # Simplified check
-                    #     pass
-                    
-                    local_idx = get_local_idx(global_cur_i, global_cur_j, radius, grid_idx, nbhd_size)
-                    local_next_i, local_next_j = local_idx.get_matrix_idx(next_pt.lat, next_pt.lng)
-                    transit_data[global_cur_i, global_cur_j, local_next_i, local_next_j, 0] = 1
-
-                    global_next_i, global_next_j = grid_idx.get_matrix_idx(next_pt.lat, next_pt.lng)
-                    local_idx = get_local_idx(global_next_i, global_next_j, radius, grid_idx, nbhd_size)
-                    local_cur_i, local_cur_j = local_idx.get_matrix_idx(cur_pt.lat, cur_pt.lng)
-                    transit_data[global_next_i, global_next_j, local_cur_i, local_cur_j, 1] = 1
-                except IndexError:
-                    continue
-    
-    # DEBUG
-    print(f"Transition Data Non-Zeros: {np.count_nonzero(transit_data)}")
-    np.save(os.path.join(feature_path, 'transition.npy'), transit_data)
-
-
-def convert_pickle_to_trajs(traj_data):
-    trajs = []
-    base_time = datetime(2023, 1, 1, 0, 0, 0)
-    for idx, path in enumerate(traj_data):
-        pt_list = []
-        for i, pt in enumerate(path):
-            t = base_time + timedelta(seconds=i)
-            # pickle_data_loader output is (lon, lat)
-            lat, lng = pt[1], pt[0]
-            pt_list.append(STPoint(lat, lng, t))
-        if len(pt_list) > 1:
-            trajs.append(Trajectory(str(idx), str(idx), pt_list))
-    return trajs
-
-
 def extract_pickle_feature(conf):
     """
     Extracts, processes, and saves features for the pickle trajectory dataset.
@@ -460,172 +322,36 @@ def extract_pickle_feature(conf):
         os.makedirs(out_dir)
 
     processed_trajs = []
-    processed_trajs = []
     for traj in traj_data:
-        # traj[:, 0] = (traj[:, 0] - min_lon) / (max_lon - min_lon)
-        # traj[:, 1] = (traj[:, 1] - min_lat) / (max_lat - min_lat)
+        traj[:, 0] = (traj[:, 0] - min_lon) / (max_lon - min_lon)
+        traj[:, 1] = (traj[:, 1] - min_lat) / (max_lat - min_lat)
         
         if len(traj) >= dataset_conf.get('min_traj_len', 10):
             processed_trajs.append(traj)
 
-    # Use a subset for speed if needed, but processing all
     random.shuffle(processed_trajs)
+    train_size = int(len(processed_trajs) * 0.8)
+    val_size = int(len(processed_trajs) * 0.1)
     
-    # 1. Convert to Trajectories
-    trajs = convert_pickle_to_trajs(processed_trajs)
-    print(f"Converted to {len(trajs)} Trajectory objects.")
-    
-    # Paths
-    feature_path = os.path.join(out_dir, 'feature')
-    label_path = os.path.join(out_dir, 'label')
-    dataset_path = os.path.join(out_dir, 'dataset')
-    
-    os.makedirs(feature_path, exist_ok=True)
-    os.makedirs(label_path, exist_ok=True)
-    
-    # 2. Setup Grid
-    from tptk.common.mbr import MBR
-    from tptk.common.grid import Grid
-    mbr = MBR(dataset_conf['min_lat'], dataset_conf['min_lon'],
-              dataset_conf['max_lat'], dataset_conf['max_lon'])
-    grid_idx = Grid(mbr, dataset_conf['nb_rows'], dataset_conf['nb_cols'])
-    
-    # 3. Generate Features (Maps)
-    generate_point_image_from_trajs(trajs, grid_idx, feature_path)
-    generate_line_image_from_trajs(trajs, grid_idx, feature_path)
-    generate_speed_data_from_trajs(trajs, grid_idx, feature_path)
-    generate_dir_dist_data_from_trajs(trajs, grid_idx, feature_path)
-    generate_transition_view_from_trajs(trajs, grid_idx, feature_conf['nbhd_size'], feature_conf['nbhd_dist'], feature_path)
-    
-    # 4. Generate Labels
-    # Use intermediate_dir from config, resolving relative to ROOT_DIR/data if needed
-    inter_dir = dataset_conf.get('intermediate_dir', 'pickle_intermediate')
-    # If path starts with ../data/, resolve it relative to ROOT_DIR
-    if inter_dir.startswith('../data/'):
-        # Strip ../data/ and join with ROOT_DIR/data
-        inter_dir_name = inter_dir.replace('../data/', '').strip('/')
-        base_inter_dir = os.path.join(ROOT_DIR, 'data', inter_dir_name)
-    elif inter_dir.startswith('./data/'):
-         # Relative to CWD (geometry_translation), effectively same logic if we want to be safe
-         # Better to force absolute based on ROOT_DIR
-         inter_dir_name = inter_dir.replace('./data/', '').strip('/')
-         base_inter_dir = os.path.join(ROOT_DIR, 'data', inter_dir_name)
-    else:
-        # Assume it's just a name or absolute path
-        if os.path.isabs(inter_dir):
-            base_inter_dir = inter_dir
-        else:
-            base_inter_dir = os.path.join(ROOT_DIR, 'data', inter_dir)
+    train_trajs = processed_trajs[:train_size]
+    val_trajs = processed_trajs[train_size:train_size + val_size]
+    test_trajs = processed_trajs[train_size + val_size:]
 
-    rn_path = os.path.join(base_inter_dir, 'final_rn/')
-    if not os.path.exists(rn_path):
-        rn_path = os.path.join(base_inter_dir, 'mm_on_linked_rn/')
-    
-    generate_labels(rn_path, grid_idx, label_path)
-    
-    # 5. Generate Samples (Tiles)
-    generate_samples(feature_path, label_path, grid_idx, feature_conf['tile_pixel_size'], dataset_path)
-    
-    # 6. Aggregate to H5
-    print("Aggregating tiles into H5 files...")
-    
-    # Define test zone from coords
-    test_rows = range(feature_conf['test_tile_row_min'], feature_conf['test_tile_row_max'])
-    test_cols = range(feature_conf['test_tile_col_min'], feature_conf['test_tile_col_max'])
-    
-    splits = {'train': [], 'val': [], 'test': []}
-    
-    # Collect all potential tiles
-    all_files = [f for f in os.listdir(dataset_path) if f.endswith('.png')]
-    non_test_files = []
-    
-    for fname in all_files:
-        # fname is like '0_0.png'
-        base = fname[:-4]
-        try:
-            r_str, c_str = base.split('_')
-            r, c = int(r_str), int(c_str)
-            if r in test_rows and c in test_cols:
-                splits['test'].append(fname)
-            else:
-                non_test_files.append(fname)
-        except ValueError:
-            non_test_files.append(fname)
-            
-    # Random split non-test into train/val
-    random.shuffle(non_test_files)
-    nb_train_val = len(non_test_files)
-    val_size = max(1, int(nb_train_val * 0.1)) if nb_train_val > 0 else 0
-    splits['val'] = non_test_files[:val_size]
-    splits['train'] = non_test_files[val_size:]
-
-    import torchvision.transforms as transforms
-    import torch
-    
-    def pt_to_tensor(img):
-        return transforms.ToTensor()(img)
-
-    for split_name, files in splits.items():
-        if not files: 
-            print(f"Warning: No files for split {split_name}")
-            continue
-            
+    def save_to_h5(trajs, split_name):
         h5_path = os.path.join(out_dir, f'{split_name}.h5')
-        
-        spatial_views = []
-        transition_views = []
-        centerlines = []
-        regions = []
-        image_names = []
-        
-        for fname in tqdm(files, desc=f"Packing {split_name}"):
-            base = fname[:-4]
-            img_path = os.path.join(dataset_path, fname)
-            speed_path = os.path.join(dataset_path, base + '_speed.npy')
-            dir_path = os.path.join(dataset_path, base + '_direction.npy')
-            trans_path = os.path.join(dataset_path, base + '_transition.npy')
-            
-            image_sample = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
-            h, w = image_sample.shape
-            unit_w = w // 4
-            point_img = image_sample[:, 0:unit_w]
-            line_img = image_sample[:, unit_w:unit_w*2]
-            centerline_img = image_sample[:, unit_w*2:unit_w*3]
-            region_img = image_sample[:, unit_w*3:]
-            
-            speed = np.load(speed_path)
-            direction = np.load(dir_path)
-            transition = np.load(trans_path).astype(np.float32)
-            
-            spatial_features = []
-            spatial_features.append(pt_to_tensor(point_img))
-            spatial_features.append(pt_to_tensor(line_img))
-            
-            speed_t = torch.from_numpy(((speed / 34 - 0.5) * 2.0).astype(np.float32)).permute(2,0,1)
-            spatial_features.append(speed_t)
-            
-            direction = direction.astype(np.float32)
-            summed = np.sum(direction, axis=2, keepdims=True)
-            direction = np.divide(direction, summed, out=np.zeros_like(direction), where=summed != 0)
-            dir_t = torch.from_numpy(direction).permute(2,0,1)
-            spatial_features.append(dir_t)
-            
-            spatial_view = torch.cat(spatial_features, 0).numpy()
-            
-            spatial_views.append(spatial_view)
-            transition_views.append(transition)
-            centerlines.append(centerline_img)
-            regions.append(region_img)
-            # Store full filename for reconstruction
-            image_names.append(fname.encode('utf-8'))
-
         with h5py.File(h5_path, 'w') as f:
-            f.create_dataset('spatial_view', data=np.array(spatial_views))
-            f.create_dataset('transition_view', data=np.array(transition_views))
-            f.create_dataset('centerline', data=np.array(centerlines))
-            f.create_dataset('region', data=np.array(regions))
-            f.create_dataset('image_names', data=np.array(image_names))
-            
+            for i, traj in enumerate(trajs):
+                group = f.create_group(str(i))
+                group.create_dataset('normalized_traj', data=traj)
+                road_dim = feature_conf.get('road_feature_dim', 16)
+                region_dim = feature_conf.get('region_feature_dim', 64)
+                group.create_dataset('road_feature', data=np.zeros((len(traj), road_dim)))
+                group.create_dataset('region_feature', data=np.zeros(region_dim))
+        print(f"Saved {len(trajs)} trajectories to {h5_path}")
+
+    save_to_h5(train_trajs, 'train')
+    save_to_h5(val_trajs, 'val')
+    save_to_h5(test_trajs, 'test')
     print("Pickle feature extraction complete.")
 
 

@@ -1,4 +1,5 @@
 import networkx as nx
+import geopandas as gpd
 # Optional GDAL import; fall back to Shapely for WKB if GDAL is unavailable
 try:
     from osgeo import ogr as _ogr
@@ -22,7 +23,7 @@ from tptk.common.spatial_func import SPoint
 from tptk.common.mbr import MBR
 from tptk.common.grid import Grid
 from tptk.common.spatial_func import distance
-from tptk.common.shp_adapter import write_shp
+from write_shp import write_shp
 
 
 class CenterNodePixel:

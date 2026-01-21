@@ -39,6 +39,6 @@ if __name__ == '__main__':
     opt = TestOptions().parse()
     model = create_model(opt)
     model.setup(opt)
-    test_dl = get_data_loader(opt.dataroot, 'test', opt.dataset_mode)
+    test_dl = get_data_loader(opt.dataroot, 'test')
     tester = Tester(opt, model, test_dl)
     tester.pred()

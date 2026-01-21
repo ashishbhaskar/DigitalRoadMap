@@ -14,13 +14,13 @@ try:
 except Exception:
     _shapely_wkb = None
     _ShapelyLineString = None
-from .shp_adapter import read_shp, write_shp
 from .spatial_func import SPoint, distance
 from .mbr import MBR
 import copy
 import os
 import json
 import warnings
+from topology_construction.write_shp import read_shp, write_shp
 
 
 # Lightweight fallback spatial index if rtree is unavailable
@@ -195,7 +195,7 @@ def load_rn_shp(path, is_directed=True):
 
     if has_shp and _ogr is not None:
         # Load from shapefile directory
-        g = read_shp(path)
+        g = read_shp(path, simplify=True, strict=False)
         if not is_directed:
             g = g.to_undirected()
         # node attrs: nid, pt, ...

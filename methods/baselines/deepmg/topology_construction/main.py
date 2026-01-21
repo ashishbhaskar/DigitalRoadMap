@@ -1,5 +1,6 @@
 import os
 import sys
+from tqdm import tqdm
 # Ensure imports resolve relative to the project root and local tptk package
 FILE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(FILE_DIR, '..'))
@@ -157,7 +158,7 @@ if __name__ == '__main__':
             }
 
             # Process each trajectory item
-            for traj_id, item in trajs.items():
+            for traj_id, item in tqdm(trajs.items(), total = len(trajs)):
                 try:
                     matched = custom_map_matching.match_item(item, bounds)
                     if matched is None:

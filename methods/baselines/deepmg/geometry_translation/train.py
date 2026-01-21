@@ -1,5 +1,10 @@
 import sys
-sys.path.append('../')
+import os
+# Ensure imports resolve relative to the project root
+_FILE_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT_DIR = os.path.abspath(os.path.join(_FILE_DIR, '..'))
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
 from geometry_translation.options.train_options import TrainOptions
 from geometry_translation.utils.visualizer import Visualizer
 from geometry_translation.models import create_model
@@ -17,7 +22,7 @@ class Trainer:
         self.visualizer = visualizer
 
     def fit(self):
-        best_f1_score = -1.0
+        best_f1_score = 0.0
         # training phase
         tot_iters = 0
         for epoch in range(1, self.opt.n_epochs + 1):
@@ -71,8 +76,8 @@ if __name__ == '__main__':
     opt = TrainOptions().parse()
     model = create_model(opt)
     model.setup(opt)
-    train_dl = get_data_loader(opt.dataroot, 'train', opt.dataset_mode)
-    val_dl = get_data_loader(opt.dataroot, 'val', opt.dataset_mode)
+    train_dl = get_data_loader(opt.dataroot, 'train')
+    val_dl = get_data_loader(opt.dataroot, 'val')
     visualizer = Visualizer(opt)
     trainer = Trainer(opt, model, train_dl, val_dl, visualizer)
     trainer.fit()
