@@ -9,13 +9,22 @@ from scipy.cluster.hierarchy import dendrogram, linkage, fcluster
 from skfda.misc.hat_matrix import NadarayaWatsonHatMatrix
 from tqdm import tqdm
 
+import os
+import sys
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
+
+import numpy as np
+from scipy.signal import savgol_filter
+
 from methods.proposed_method.utils._gpr import *
 from methods.proposed_method.utils._metrics import *
 from methods.proposed_method.utils._projection import *
-from notebooks.get_cl import get_centerline
+from methods.proposed_method.utils._get_cl import get_centerline
 
 if __name__ == '__main__':
-    with open('../../polys/traj_data/merge/trajectory.pkl', 'rb') as f:
+    # with open('../../polys/traj_data/merge/trajectory.pkl', 'rb') as f:
+    with open('/Users/raashidaltaf/Documents/PycharmProjects/QUTPaper/polys/traj_data/merge/trajectory.pkl', 'rb') as f:
         trajectories = pickle.load(f)
     trajectories = [x for x in trajectories if len(x.coords) > 5]
     bearing_list = []
@@ -179,6 +188,7 @@ if __name__ == '__main__':
     X_smooth.plot()
     plt.xlabel('s(m)')
     plt.ylabel('d(m)')
+    plt.title('Smoothed Data')
     plt.show()
     clusterer = skfda.ml.clustering.AgglomerativeClustering(distance_threshold=1e-5, linkage='average', n_clusters=None)
     y_pred = clusterer.fit_predict(X_smooth)

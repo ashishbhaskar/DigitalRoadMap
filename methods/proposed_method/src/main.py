@@ -566,10 +566,7 @@ if __name__ == '__main__':
     
     # Define paths
     # Trajectory file: datasets/traj_data/{dataset}/trajectory.pkl
-    # Adjust for dataset naming if folder names differ (e.g. 'merged' vs 'merge')
     dataset_folder = dataset
-    # if dataset == "merge":
-    #     dataset_folder = "merged"
         
     trajectory_file = f'datasets/traj_data/{dataset_folder}/trajectory.pkl'
     
@@ -620,21 +617,6 @@ if __name__ == '__main__':
         "features": []
     }
     for i, cl in enumerate(centerlines):
-        # Convert numpy array to list of [lon, lat] for GeoJSON
-        # Assuming cl is [lat, lon] or [x, y]? 
-        # In main code: `folium.PolyLine([[c[0], c[1]] for c in cl])` -> folium takes [lat, lon].
-        # GeoJSON expects [lon, lat].
-        # So if cl is [lat, lon], we need [cl[:, 1], cl[:, 0]].
-        # Let's verify coordinate usage. 
-        # load_trajectory_data -> pickle load.
-        # coords usually (lon, lat) or (x, y). 
-        # `trajectory.pkl` usually has (lon, lat).
-        # In `extract_centerline`: `t_ = [(y, x) for x, y in traj.coords]` -> Swaps to (lat, lon) maybe?
-        # `project_trajectories_to_frenet`: `temp_traj = [(y, x) for x, y in traj.coords]` -> Swap again.
-        # If input is (lon, lat), then temp_traj is (lat, lon).
-        # Centerlines are in the same space as input to clustering.
-        # So centerlines are (lat, lon).
-        # GeoJSON needs (lon, lat).
         coords = [[float(p[1]), float(p[0])] for p in cl]
         feature = {
             "type": "Feature",
